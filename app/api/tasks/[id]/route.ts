@@ -1,10 +1,18 @@
-import { getDb, toObject } from '@/lib/db'
+import { getDb, initSchema, toObject } from '@/lib/db'
 import { NextRequest } from 'next/server'
 
 export async function PATCH(request: NextRequest, ctx: RouteContext<'/api/tasks/[id]'>) {
   const { id } = await ctx.params
   const body = await request.json()
+  await initSchema()
   const db = getDb()
+
+  if (body.done !== undefined) {
+    await db.execute({
+      sql: `UPDATE tasks SET done_at = CASE WHEN ? = 1 THEN COALESCE(done_at, ?) ELSE NULL END WHERE id = ?`,
+      args: [body.done ? 1 : 0, new Date().toISOString(), id],
+    })
+  }
 
   await db.execute({
     sql: `UPDATE tasks SET

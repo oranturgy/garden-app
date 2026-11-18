@@ -127,6 +127,13 @@ export async function initSchema(): Promise<void> {
     // column already exists
   }
 
+  // When a task was ticked done (ISO timestamp); NULL for open tasks and tasks ticked before this column existed
+  try {
+    await db.execute(`ALTER TABLE tasks ADD COLUMN done_at TEXT`)
+  } catch {
+    // column already exists
+  }
+
   await db.execute(`
     CREATE TABLE IF NOT EXISTS rain_events (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
