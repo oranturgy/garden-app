@@ -10,7 +10,7 @@ export default async function DashboardPage() {
   const db = getDb()
   const today = jerusalemToday()
 
-  const [plantsResult, wateringResult, pestsResult, needsWaterResult, heatAlertResult, rainEventResult] = await Promise.all([
+  const [plantsResult, wateringResult, pestsResult, needsWaterResult, heatAlertResult, rainEventResult, frostAlertResult] = await Promise.all([
     db.execute('SELECT COUNT(*) AS n FROM plants'),
     db.execute(`
       SELECT w.*, p.name AS plant_name FROM watering_logs w
@@ -42,6 +42,11 @@ export default async function DashboardPage() {
       sql: `SELECT * FROM rain_events WHERE rain_date >= ? OR (skip_until IS NOT NULL AND skip_until > ?) ORDER BY rain_date DESC LIMIT 1`,
       args: [addDays(today, -2), today],
     }),
+    // Tonight's alert, or last night's (so the morning banner reminds to take the covers off)
+    db.execute({
+      sql: `SELECT * FROM frost_alerts WHERE resolved = 0 AND night_date >= ? ORDER BY night_date DESC LIMIT 1`,
+      args: [addDays(today, -1)],
+    }),
   ])
 
   const plantCount = Number((plantsResult.rows[0] as unknown as Record<string, unknown>)['n'] ?? 0)
@@ -50,10 +55,32 @@ export default async function DashboardPage() {
   const needsWater = toObjects(needsWaterResult) as Array<{ name: string; water_frequency_days: number; days_since: number | null }>
   const heatAlert = toObject(heatAlertResult) as { id: number; alert_date: string; max_temp_c: number } | null
   const rainEvent = toObject(rainEventResult) as { rain_date: string; rain_mm: number; tier: string; skip_until: string | null; plants_credited: string | null } | null
+  const frostAlert = toObject(frostAlertResult) as { night_date: string; min_temp_c: number } | null
 
   return (
     <div>
       <h1 className="text-2xl font-bold text-green-900 mb-6">Garden Dashboard</h1>
+
+      {frostAlert && (
+        <Link href="/plan" className="block bg-indigo-50 border border-indigo-200 rounded-xl p-4 mb-6 hover:border-indigo-300 transition-colors">
+          {frostAlert.night_date === today ? (
+            <>
+              <p className="font-semibold text-indigo-800">
+                🥶 Cold night tonight — down to {frostAlert.min_temp_c}°C
+              </p>
+              <p className="text-xs text-indigo-700 mt-0.5">Before dark: sheet tents on the Banana + Tibouchina, wrap the Papaya trunks, move outdoor pots to the house wall.</p>
+            </>
+          ) : (
+            <>
+              <p className="font-semibold text-indigo-800">
+                ☀️ Cold night is over ({frostAlert.min_temp_c}°C) — take the covers off
+              </p>
+              <p className="text-xs text-indigo-700 mt-0.5">Remove the sheets and trunk wraps once the sun is up, then tick the task done.</p>
+            </>
+          )}
+          <p className="text-xs text-indigo-600 mt-1">Tap to see the full steps in the Plan tab →</p>
+        </Link>
+      )}
 
       {heatAlert && (
         <Link href="/plan" className="block bg-red-50 border border-red-200 rounded-xl p-4 mb-6 hover:border-red-300 transition-colors">

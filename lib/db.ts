@@ -145,4 +145,16 @@ export async function initSchema(): Promise<void> {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     )
   `)
+
+  // One row per cold night (forecast min below the frost threshold) — see /api/cron/frost-check
+  await db.execute(`
+    CREATE TABLE IF NOT EXISTS frost_alerts (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      night_date TEXT NOT NULL UNIQUE,
+      min_temp_c REAL NOT NULL,
+      task_id INTEGER REFERENCES tasks(id),
+      resolved INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    )
+  `)
 }
