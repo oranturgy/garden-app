@@ -11,12 +11,12 @@ const FROST_THRESHOLD_C = 4
 const LATITUDE = 31.2372
 const LONGITUDE = 34.3572
 
-const FROST_NOTES = `Cold night forecast. Before dark:
-BANANA + TIBOUCHINA: put the bed-sheet tents on. Sheet resting on the stakes (not on the leaves), all the way down to the ground on every side, edges weighed down with stones / bricks / water bottles, clipped to the stakes with pegs, string around the middle. For a very cold night you can add plastic OVER the sheet - never touching the plant.
-PAPAYA: wrap the lower 1-1.5 m of the three trunks with frost cloth, an old blanket or bubble wrap.
-Water the Banana, Tibouchina and Papaya this afternoon if the soil is dry - moist soil gives off more heat at night.
-Potted plants outside (Cranberry, strawberry boxes, balcony plants): move them next to the house wall or under the roof.
-NEXT MORNING: take the sheets and wraps off once the sun is up, then tick this task done.`
+// Covering is emergency-only (plants have survived 6 winters uncovered) — this is a heads-up, not a must.
+const FROST_NOTES = `Cold night forecast - heads-up. The garden has survived 6 winters uncovered, so covering is optional.
+THIS AFTERNOON: water the Banana, Tibouchina and Papaya if the soil is dry - moist soil gives off more heat at night.
+POTS: move outdoor pots (Cranberry, strawberry boxes, balcony plants) next to the house wall or under the roof.
+OPTIONAL, only if you want to (more useful the closer the forecast is to 0 C): drape an old sheet over the Banana and/or Tibouchina, all the way to the ground, edges weighed down with bricks or full water bottles; a string around the middle helps in wind. Never plastic directly on the leaves.
+NEXT MORNING: take off anything you put on once the sun is up, move the pots back if you like, then tick this task done.`
 
 function monthWeekFor(ymd: string): { month: string; week: number } {
   const day = Number(ymd.slice(8, 10))
@@ -81,7 +81,7 @@ export async function GET(request: NextRequest) {
   const taskResult = await db.execute({
     sql: `INSERT INTO tasks (title, notes, category, month, week, done) VALUES (?, ?, ?, ?, ?, 0)`,
     args: [
-      `🥶 Cold night ${tonight}: down to ${minTemp}°C (~${hour}) — cover Banana + Tibouchina, wrap Papaya trunks`,
+      `🥶 Cold night ${tonight}: down to ${minTemp}°C (~${hour}) — water this afternoon, pots to the house wall`,
       FROST_NOTES,
       'general',
       month,

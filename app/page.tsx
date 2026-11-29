@@ -68,14 +68,14 @@ export default async function DashboardPage() {
               <p className="font-semibold text-indigo-800">
                 🥶 Cold night tonight — down to {frostAlert.min_temp_c}°C
               </p>
-              <p className="text-xs text-indigo-700 mt-0.5">Before dark: sheet tents on the Banana + Tibouchina, wrap the Papaya trunks, move outdoor pots to the house wall.</p>
+              <p className="text-xs text-indigo-700 mt-0.5">This afternoon: water the Banana, Tibouchina + Papaya if dry, move outdoor pots to the house wall. A sheet over the plants is optional.</p>
             </>
           ) : (
             <>
               <p className="font-semibold text-indigo-800">
-                ☀️ Cold night is over ({frostAlert.min_temp_c}°C) — take the covers off
+                ☀️ Cold night is over ({frostAlert.min_temp_c}°C)
               </p>
-              <p className="text-xs text-indigo-700 mt-0.5">Remove the sheets and trunk wraps once the sun is up, then tick the task done.</p>
+              <p className="text-xs text-indigo-700 mt-0.5">Take off any sheet once the sun is up, then tick the task done.</p>
             </>
           )}
           <p className="text-xs text-indigo-600 mt-1">Tap to see the full steps in the Plan tab →</p>
