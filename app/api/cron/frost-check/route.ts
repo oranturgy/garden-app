@@ -15,7 +15,7 @@ const LONGITUDE = 34.3572
 const FROST_NOTES = `Cold night forecast - heads-up. The garden has survived 6 winters uncovered, so covering is optional.
 THIS AFTERNOON: water the Banana, Tibouchina and Papaya if the soil is dry - moist soil gives off more heat at night.
 POTS: move outdoor pots (Cranberry, strawberry boxes, balcony plants) next to the house wall or under the roof.
-OPTIONAL, only if you want to (more useful the closer the forecast is to 0 C): drape an old sheet over the Banana and/or Tibouchina, all the way to the ground, edges weighed down with bricks or full water bottles; a string around the middle helps in wind. Never plastic directly on the leaves.
+OPTIONAL, only if you want to (more useful the closer the forecast is to 0 C): drape an old sheet over the Banana, Tibouchina and/or the young Mango, all the way to the ground, edges weighed down with bricks or full water bottles; a string around the middle helps in wind. Never plastic directly on the leaves.
 NEXT MORNING: take off anything you put on once the sun is up, move the pots back if you like, then tick this task done.`
 
 function monthWeekFor(ymd: string): { month: string; week: number } {
